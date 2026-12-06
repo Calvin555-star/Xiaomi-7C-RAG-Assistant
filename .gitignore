@@ -1,0 +1,14 @@
+.idea/
+__pycache__/
+venv/
+
+local_bge_model/
+
+my_rag_db/
+
+data/
+*.xlsx
+*.json
+*.csv
+
+*.log
