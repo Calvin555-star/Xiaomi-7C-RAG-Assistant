@@ -1,0 +1,7 @@
+pandas
+sentence-transformers
+torch
+chromadb
+openai
+httpx
+streamlit
