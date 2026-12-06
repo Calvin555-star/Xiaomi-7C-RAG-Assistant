@@ -3,49 +3,6 @@ from DrissionPage import ChromiumPage
 from DrissionPage.common import By
 import time
 
-# def get_url(input_but, page):
-#     # 接收note_id, xsec_token, url的列表
-#     note_id_li = xsec_token_li = url_li = []
-#     if input_but:
-#         # 点击搜索框
-#         page.ele((By.XPATH, '//*[@id="mfContainer"]/div/div[1]/div/div/div[1]/div/div[2]')).click()
-#         # 输入搜索关键词——小米7c扫地机器人评价
-#         page.ele((By.XPATH, '//*[@id="mfContainer"]/div/div[1]/div/div/div[1]/div/div[2]')).input('小米7c扫地机器人评价')
-#         time.sleep(1.5)
-#         # 点击搜索
-#         page.ele((By.XPATH,'//*[@id="mfContainer"]/div/div[1]/div/div/div[1]/div/div[3]/button[2]')).click()
-#         # 等待页面加载出来
-#         text_button = page.wait.eles_loaded((By.XPATH, "//button[text()='综合']"))
-#         if text_button:
-#             # 保险期间，再多等待1秒
-#             time.sleep(1)
-#             # 下滑页面
-#             js_code = "window.scrollBy(0,1100)"
-#             while True:
-#                 # 执行滚动页面的js代码
-#                 page.run_js(js_code)
-#                 # 接收count次数据包
-#                 is_api_list = page.listen.wait(count=1,timeout=10)
-#                 print(f'布尔值：{is_api_list}')
-#                 if is_api_list:
-#                     for item in is_api_list:
-#                         data_list = item.response.body['data']['items']
-#                         print(data_list)
-#                         for data in data_list:
-#                             note_id = data['id'] if 'id' in data else '无'
-#                             xsec_token = data['xsec_token'] if 'xsec_token' in data else '无'
-#                             model_type = data['model_type'] if 'model_type' in data else '无'
-#                             if model_type == 'hot_query':
-#                                 continue
-#                             # 根据网页结构，model_type标签筛选掉打广告的帖子
-#                             elif model_type == 'note':
-#                                 detail_url = f'https://www.xiaohongshu.com/explore/{note_id}?xsec_token={xsec_token}&xsec_source=pc_feed'
-#                                 # print(f"笔记 ID: {note_id}, Xsec Token: {xsec_token}, 详情页url: {detail_url}")
-#                                 note_id_li.append(note_id)
-#                                 xsec_token_li.append(xsec_token)
-#                                 url_li.append(detail_url)
-#
-#     print(f'个数{len(note_id_li) | len(xsec_token_li) | len(url_li)}', note_id_li, xsec_token_li, url_li, sep='\n')
 def get_url(input_but, page):
     note_id_li = []
     xsec_token_li = []
