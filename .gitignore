@@ -12,3 +12,7 @@ data/
 *.csv
 
 *.log
+
+.env
+.trae/
+logs/

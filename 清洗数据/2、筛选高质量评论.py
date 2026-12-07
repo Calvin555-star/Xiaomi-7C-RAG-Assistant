@@ -1,13 +1,16 @@
 import pandas as pd
-import re, random
+import re, random, os
 from openai import OpenAI
 import re
 import time
 from tqdm import tqdm  # 用于显示进度条
+from dotenv import load_dotenv
+from pathlib import Path
 
 # ================= 配置区域 =================
 # 1. 填入你的 DeepSeek API Key
-API_KEY = "你的_DeepSeek_API_KEY_填在这里"
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 # 2. DeepSeek 的官方 API URL
 BASE_URL = "https://api.deepseek.com"
 # 3. 你的文件路径
@@ -172,37 +175,36 @@ def is_high_quality(text, client):
 
 
 if __name__ == '__main__':
-    pass
     # 调用大模型进行语义筛选数据
-    # client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
-    # print("📂 正在加载数据...")
-    # df = pd.read_excel(INPUT_FILE)
-    # print(f"📊 初始数据量: {len(df)} 条")
-    #
-    # # 为了加快速度，我们可以只传 rag_chunk 列的内容去让大模型判断
-    # # 如果你有几千条数据，这里可能需要跑几十分钟，请耐心等待
-    # keep_mask = []
-    #
-    # print("🤖 开始调用 DeepSeek 进行语义级质检（带进度条）...")
-    # for text in tqdm(df['rag_chunk'], desc="Filtering"):
-    #     # 判断结果，保留 True 的
-    #     keep_mask.append(is_high_quality(text, client))
-    #     # ⚠️ 非常重要：免费/低额度的 API 有并发限制，每次请求停顿 0.5 秒防封
-    #     time.sleep(0.5)
-    #
-    # # 根据大模型的判断结果过滤 DataFrame
-    # df['is_high_quality'] = keep_mask
-    # final_df = df[df['is_high_quality'] == True]
-    #
-    # # 删掉辅助列，保存最终数据
-    # final_df = final_df.drop(columns=['is_high_quality'])
-    #
-    # print(f"\n🎉 质检完成！")
-    # print(f"🗑️ 删除了 {len(df) - len(final_df)} 条废话/低质量评论")
-    # print(f"✅ 最终保留了 {len(final_df)} 条优质干货！")
-    #
-    # final_df.to_excel(OUTPUT_FILE, index=False)
-    # print(f"💾 完美数据已保存至: {OUTPUT_FILE}")
+    client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
+    print("📂 正在加载数据...")
+    df = pd.read_excel(INPUT_FILE)
+    print(f"📊 初始数据量: {len(df)} 条")
 
-    # 调用删除无标题的函数
-    # delete_no_title()
+    # 为了加快速度，我们可以只传 rag_chunk 列的内容去让大模型判断
+    # 如果你有几千条数据，这里可能需要跑几十分钟，请耐心等待
+    keep_mask = []
+
+    print("🤖 开始调用 DeepSeek 进行语义级质检（带进度条）...")
+    for text in tqdm(df['rag_chunk'], desc="Filtering"):
+        # 判断结果，保留 True 的
+        keep_mask.append(is_high_quality(text, client))
+        # ⚠️ 非常重要：免费/低额度的 API 有并发限制，每次请求停顿 0.5 秒防封
+        time.sleep(0.5)
+
+    # 根据大模型的判断结果过滤 DataFrame
+    df['is_high_quality'] = keep_mask
+    final_df = df[df['is_high_quality'] == True]
+
+    # 删掉辅助列，保存最终数据
+    final_df = final_df.drop(columns=['is_high_quality'])
+
+    print(f"\n🎉 质检完成！")
+    print(f"🗑️ 删除了 {len(df) - len(final_df)} 条废话/低质量评论")
+    print(f"✅ 最终保留了 {len(final_df)} 条优质干货！")
+
+    final_df.to_excel(OUTPUT_FILE, index=False)
+    print(f"💾 完美数据已保存至: {OUTPUT_FILE}")
+
+    调用删除无标题的函数
+    delete_no_title()

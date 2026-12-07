@@ -3,12 +3,15 @@ import os
 import chromadb
 from sentence_transformers import SentenceTransformer
 from openai import OpenAI
+from dotenv import load_dotenv
+from pathlib import Path
 
 # 强制 Python 使用 UTF-8 编码，解决 Windows 下的 ascii 报错
 os.environ["PYTHONUTF8"] = "1"
 
 # ================= 配置区 =================
-API_KEY = "你的_DeepSeek_API_KEY_填在这里"  # ⚠️ 填你自己的
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 
 # 设置页面标题和图标
 st.set_page_config(page_title="小米7C智能导购助手",

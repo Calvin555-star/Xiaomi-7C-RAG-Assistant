@@ -2,10 +2,14 @@ import os
 import chromadb
 from sentence_transformers import SentenceTransformer
 from openai import OpenAI
+from pathlib import Path
+from dotenv import load_dotenv
+
 
 # ================= 1. 初始化配置 =================
 # ⚠️ 填入你的 DeepSeek API Key
-API_KEY = "你的_DeepSeek_API_KEY_填在这里"
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 client_llm = OpenAI(api_key=API_KEY,base_url="https://api.deepseek.com")
 
 print("🔄 正在加载 BGE 模型...")
