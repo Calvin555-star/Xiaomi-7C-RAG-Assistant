@@ -1,0 +1,16 @@
+services:
+  rag-api:
+    build: .
+    container_name: rag-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      MODEL_PATH: /models/bge
+      DB_PATH: /data/chroma
+    volumes:
+      - ./RAG步骤/local_bge_model:/models/bge:ro
+      - ./RAG步骤/my_rag_db:/data/chroma
+      - ./logs:/app/logs
+    restart: unless-stopped
