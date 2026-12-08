@@ -3,6 +3,7 @@ from DrissionPage import ChromiumPage
 from DrissionPage.common import By
 import time
 
+
 def get_url(input_but, page):
     note_id_li = []
     xsec_token_li = []
