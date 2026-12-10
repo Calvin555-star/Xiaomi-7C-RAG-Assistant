@@ -12,16 +12,19 @@ from pathlib import Path
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 # 2. DeepSeek 的官方 API URL
-BASE_URL = "https://api.deepseek.com"
+BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "")
+LLM_MODEL = os.getenv("LLM_MODEL", "")
 # 3. 你的文件路径
-INPUT_FILE = '../data/2、high_quality_rag_data.xlsx'
-OUTPUT_FILE = '../data/3、final_rag_data.xlsx'
+FILE_1 = '../data/1、clean_data.xlsx'
+FILE_2 = '../data/2、high_quality_rag_data.xlsx'
+File_3 = '../data/3、high_quality_DropNaN_rag_data.xlsx'
+FILE_4 = '../data/4、final_no_title_rag_data.xlsx'
 # ============================================
 
 # pandaas简单筛选数据，合并视频标题和评论，标题和简介
 def concat_data():
     # 1. 读取你刚刚清洗完的数据
-    df = pd.read_excel('../data/2、high_quality_rag_data.xlsx')
+    df = pd.read_excel('../data/1、clean_data.xlsx')
 
     print(f"原始数据总量：{len(df)} 条")
 
@@ -120,9 +123,12 @@ def concat_data():
 
 # 删除没有标题的数据
 def delete_no_title():
-    df = pd.read_excel(OUTPUT_FILE)
+    df = pd.read_excel(FILE_2)
     df = df[df['note_title'] != '无标题']
-    df.to_excel('../data/4、final_no_title_rag_data.xlsx',index=False)
+    df.to_excel(File_3,index=False)
+    print(f"✅ 删除完成！")
+    print(f"🎉 总计 RAG 语料：{len(df)} 条，已保存至 3、high_quality_DropNaN_rag_data.xlsx")
+
 
 # 调用大模型进行语义筛选数据
 def is_high_quality(text, client):
@@ -134,7 +140,7 @@ def is_high_quality(text, client):
         return False
 
     prompt = f"""
-    你是一个专业的数据清洗员。请判断下面这条关于小米扫地机器人的评论，是否包含具体的【使用体验、场景描述、优缺点分析、或实质性结论】。
+    你是一个专业的数据清洗员。请判断下面这条关于扫地机器人的评论，是否包含具体的【使用体验、场景描述、优缺点分析、或实质性结论】。
 
     【判断标准】：
     - 包含具体的痛点、细节、场景（例如：家里有猫、续航怎样、漏水情况），算作高质量，回复 1。
@@ -149,7 +155,7 @@ def is_high_quality(text, client):
     try:
         # 调用大模型，为了保证判断准确，temperature 设置为 0
         response = client.chat.completions.create(
-            model="deepseek-chat",
+            model=LLM_MODEL,
             messages=[
                 {"role": "system",
                  "content": "你是一个只输出 0 或 1 的数据过滤器。"},
@@ -175,10 +181,14 @@ def is_high_quality(text, client):
 
 
 if __name__ == '__main__':
+    # 1、运行concat_data()  4236条
+    # concat_data()
+    # 2、运行delete_no_title()删除没有标题的数据    4235条
+    # delete_no_title()
     # 调用大模型进行语义筛选数据
     client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
     print("📂 正在加载数据...")
-    df = pd.read_excel(INPUT_FILE)
+    df = pd.read_excel(File_3)
     print(f"📊 初始数据量: {len(df)} 条")
 
     # 为了加快速度，我们可以只传 rag_chunk 列的内容去让大模型判断
@@ -203,8 +213,11 @@ if __name__ == '__main__':
     print(f"🗑️ 删除了 {len(df) - len(final_df)} 条废话/低质量评论")
     print(f"✅ 最终保留了 {len(final_df)} 条优质干货！")
 
-    final_df.to_excel(OUTPUT_FILE, index=False)
-    print(f"💾 完美数据已保存至: {OUTPUT_FILE}")
+    final_df.to_excel(FILE_4, index=False)
+    print(f"💾 完美数据已保存至: {FILE_4}")
+    '''
+    删除了 1263 条废话/低质量评论
+    最终保留了 2972 条优质干货！
+    '''
 
-    调用删除无标题的函数
-    delete_no_title()
+    ...

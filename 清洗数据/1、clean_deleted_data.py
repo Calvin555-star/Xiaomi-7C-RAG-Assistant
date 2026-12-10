@@ -42,4 +42,4 @@ df['content'] = df['content'].apply(deep_clean)
 df = df[df['content'].str.len() >= 8] # 过滤短文本
 
 # 5. 保存
-df.to_excel('1、clean_data.xlsx', index=False)
+df.to_excel('../data/1、clean_data.xlsx', index=False)

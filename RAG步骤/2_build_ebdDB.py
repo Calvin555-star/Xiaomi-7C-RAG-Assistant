@@ -57,7 +57,7 @@ print("✅ 所有数据向量化完毕！")
 client = chromadb.PersistentClient(path='./my_rag_db')
 
 # 创建表
-collections = client.get_or_create_collection(name='xiaomi_7c_knowledge')
+collections = client.get_or_create_collection(name='robot_vacuum_knowledge')
 
 # 添加内容
 metadatas = [{'source': title} for title in titles]

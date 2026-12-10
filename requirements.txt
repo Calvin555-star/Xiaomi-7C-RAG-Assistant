@@ -6,3 +6,4 @@ openai
 httpx
 streamlit
 python-dotenv
+streamlit
