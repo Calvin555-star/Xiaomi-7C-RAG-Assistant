@@ -3,8 +3,8 @@
 基于大模型（LLM）与检索增强生成（RAG）架构的垂直领域智能问答系统。从零实现数据爬取、清洗、向量化建库到前端交互的全栈闭环。
 
 ## 📸 演示效果
-*<img width="2549" height="1403" alt="image" src="https://github.com/user-attachments/assets/afac5daa-ade0-491d-9679-be85199a3073" />
-*
+<img width="2555" height="1403" alt="image" src="https://github.com/user-attachments/assets/729d3240-5a30-4923-890f-b13a40ef4e1c" />
+
 
 ## 🛠️ 技术栈
 - **数据获取**：DrissionPage (爬虫), Pandas (数据清洗)
@@ -26,5 +26,5 @@
    `streamlit run web_app.py`
 
 ## 🧠 核心亮点
-1. **双层数据清洗 Pipeline**：结合 Pandas 物理规则与 LLM 语义审查，提纯 490 条高质量干货，解决 RAG 幻觉问题。
+1. **双层数据清洗 Pipeline**：结合 Pandas 物理规则与 LLM 语义审查，将6000+数据量，提纯 3000 条高质量干货，解决 RAG 幻觉问题，包含5个品牌的扫地机器人。
 2. **防幻觉与溯源机制**：严格约束 Prompt，并在前端实现“回答-原帖-原话”的溯源展示，提升 AI 可信度。
